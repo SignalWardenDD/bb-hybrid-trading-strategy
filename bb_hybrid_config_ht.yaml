@@ -1,0 +1,88 @@
+# Профиль повышенной активности
+profile: txb_bb_hybrid_ht_v1
+initial_balance: 150.0
+fixed_notional: 21.0
+
+symbols:
+  - ADAUSDT
+  - LTCUSDT
+  - HBARUSDT
+  - WIFUSDT
+  - ENAUSDT
+  - DOGEUSDT
+  - PNUTUSDT
+
+symbol_groups:
+  A: [ADAUSDT, LTCUSDT, HBARUSDT]
+  B: [WIFUSDT, ENAUSDT, DOGEUSDT, PNUTUSDT]
+
+fees:
+  maker: 0.0002   # 2 bps
+  taker: 0.0005   # 5 bps
+
+slippage_bps:
+  entry: 1.5
+  exit: 1.5
+
+postonly_ttl_bars: 1
+
+lot_step: 0.001
+
+tick_size: 0.0001
+symbol_tick_size:
+  BTCUSDT: 0.1
+  ADAUSDT: 0.0001
+  LTCUSDT: 0.01
+  HBARUSDT: 0.00001
+  WIFUSDT: 0.0001
+  ENAUSDT: 0.0001
+  DOGEUSDT: 0.0001
+  PNUTUSDT: 0.0001
+
+risk:
+  atr_len: 14
+  bb_len: 20
+  bb_mult_A: 2.0
+  bb_mult_B: 2.2
+  rsi_len_mr: 2
+  rsi_thr_long: 10
+  rsi_thr_short: 90
+  rsi_thr_long_touch: 15
+  rsi_thr_short_touch: 85
+  donchian_len_bo: 6      # новый параметр, используется в патче 4
+  adx_len: 14
+  donchian_len: 10
+  nr7_len: 7
+  sl_A_atr: 1.8
+  sl_B_atr: 2.2
+  chandelier_mult: 3.5
+  be_trigger_R: 0.30
+  trail_step_R: 0.15
+
+regimes:
+  natr_calm: 0.6          # было 0.8 — допускаем входы в более спокойные участки (больше MR-сигналов)
+  natr_bo: 1.1            # чуть раньше «тренд» для BO
+  natr_cap: 3.5
+  adx_mr_max: 22          # MR допустим при чуть большем ADX
+  adx_bo_min: 16          # BO разрешаем раньше
+  bbwidth_z_mr_max: 1.0   # MR режим шире
+  bbwidth_z_bo_min: 0.6   # BO режим включаем чаще
+  spike_bar_atr_mult: 2.2
+  spike_bar_atr_mult_mr: 2.6
+  btc_ema_neutral_pct: 0.005  # BTC около EMA200 (0.5%)
+
+filters:
+  btc_symbol: BTCUSDT
+  btc_ema_len: 200
+  use_btc_filter: true     # можно временно выключить для чистого прироста количества сделок, но винрейт проседает
+
+# Новые параметры для улучшенной версии
+day_stop_R: -5.0           # дневной стоп-аут портфеля в долларах
+funding_bps: 1.0           # фандинг в bps за 8 часов
+
+data:
+  folder: ./data
+  csv_timestamp_col: timestamp
+
+output:
+  folder: ./results
